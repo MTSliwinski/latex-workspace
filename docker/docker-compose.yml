@@ -1,0 +1,14 @@
+version: "3.8"
+
+services:
+  latex:
+    build: .
+    container_name: latex_workspace
+    volumes:
+      - .:/work
+    ports:
+      - "8000:8000"
+    command: >
+      sh -c "latexmk -pdf -pvc main.tex &
+             python3 -m http.server 8000"
+
